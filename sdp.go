@@ -11,6 +11,7 @@ import (
 	"fmt"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"sync/atomic"
@@ -354,10 +355,15 @@ func populateLocalCandidates(sessionDescription *SessionDescription, i *ICEGathe
 		return sessionDescription
 	}
 
-	parsed := sessionDescription.parsed
+	// Candidate population must not mutate the stored SDP, which can still be
+	// read by SetLocalDescription after it releases the PeerConnection lock.
+	parsed := *sessionDescription.parsed
 	if len(parsed.MediaDescriptions) > 0 {
-		m := parsed.MediaDescriptions[0]
-		if err = addCandidatesToMediaDescriptions(candidates, m, iceGatheringState); err != nil {
+		parsed.MediaDescriptions = slices.Clone(parsed.MediaDescriptions)
+		m := *parsed.MediaDescriptions[0]
+		m.Attributes = slices.Clone(m.Attributes)
+		parsed.MediaDescriptions[0] = &m
+		if err = addCandidatesToMediaDescriptions(candidates, &m, iceGatheringState); err != nil {
 			return sessionDescription
 		}
 	}
@@ -370,7 +376,7 @@ func populateLocalCandidates(sessionDescription *SessionDescription, i *ICEGathe
 	return &SessionDescription{
 		SDP:    string(sdp),
 		Type:   sessionDescription.Type,
-		parsed: parsed,
+		parsed: &parsed,
 	}
 }
 
