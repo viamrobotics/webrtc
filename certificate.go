@@ -20,7 +20,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/pion/dtls/v2/pkg/crypto/fingerprint"
+	"github.com/viamrobotics/dtls/v2/pkg/crypto/fingerprint"
 	"github.com/viamrobotics/webrtc/v3/pkg/rtcerr"
 )
 
