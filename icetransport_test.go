@@ -253,3 +253,43 @@ func TestICETransport_GetLocalAndRemoteParameters(t *testing.T) {
 
 	closePairNow(t, offerer, answerer)
 }
+
+func TestICETransport_CallbackDuringGracefulClose(t *testing.T) {
+	lim := test.TimeOut(time.Second * 30)
+	defer lim.Stop()
+
+	report := test.CheckRoutines(t)
+	defer report()
+
+	offerPC, answerPC, err := newPair()
+	assert.NoError(t, err)
+
+	transport := offerPC.SCTP().Transport().ICETransport()
+	entered := make(chan struct{})
+	var once sync.Once
+	transport.OnSelectedCandidatePairChange(func(*ICECandidatePair) {
+		once.Do(func() {
+			close(entered)
+			for transport.gatherer.lock.TryRLock() {
+				transport.gatherer.lock.RUnlock()
+				time.Sleep(time.Millisecond)
+			}
+			_, _ = transport.GetSelectedCandidatePair()
+		})
+	})
+
+	assert.NoError(t, signalPair(offerPC, answerPC))
+	<-entered
+
+	closed := make(chan struct{})
+	go func() {
+		assert.NoError(t, offerPC.GracefulClose())
+		close(closed)
+	}()
+	select {
+	case <-closed:
+	case <-time.After(10 * time.Second):
+		assert.Fail(t, "GracefulClose is blocked by a callback that reads the selected pair")
+	}
+	assert.NoError(t, answerPC.GracefulClose())
+}

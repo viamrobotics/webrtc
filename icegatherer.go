@@ -30,7 +30,9 @@ type ICEGatherer struct {
 	validatedServers []*stun.URI
 	gatherPolicy     ICETransportPolicy
 
-	agent *ice.Agent
+	// Not guarded by lock: callbacks that read the agent would deadlock with close, which waits
+	// for them while it holds the lock.
+	agent atomic.Pointer[ice.Agent]
 
 	onLocalCandidateHandler atomic.Value // func(candidate *ICECandidate)
 	onStateChangeHandler    atomic.Value // func(state ICEGathererState)
@@ -144,9 +146,9 @@ func (g *ICEGatherer) updateServers(servers []ICEServer, policy ICETransportPoli
 	g.validatedServers = validatedServers
 	g.gatherPolicy = policy
 
-	if g.agent != nil && (g.State() != ICEGathererStateGathering ||
+	if agent := g.agent.Load(); agent != nil && (g.State() != ICEGathererStateGathering ||
 		g.iceCandidatePoolSize == 0) {
-		return g.agent.UpdateOptions(ice.WithUrls(validatedServers))
+		return agent.UpdateOptions(ice.WithUrls(validatedServers))
 	}
 
 	return nil
@@ -164,7 +166,7 @@ func (g *ICEGatherer) createAgent() error {
 	g.lock.Lock()
 	defer g.lock.Unlock()
 
-	if g.agent != nil || g.State() != ICEGathererStateNew {
+	if g.agent.Load() != nil || g.State() != ICEGathererStateNew {
 		return nil
 	}
 
@@ -178,7 +180,7 @@ func (g *ICEGatherer) createAgent() error {
 		return err
 	}
 
-	g.agent = agent
+	g.agent.Store(agent)
 
 	return nil
 }
@@ -555,7 +557,8 @@ func (g *ICEGatherer) close(shouldGracefullyClose bool) error {
 	g.lock.Lock()
 	defer g.lock.Unlock()
 
-	if g.agent == nil {
+	agent := g.agent.Load()
+	if agent == nil {
 		// Closing is terminal even if no agent was ever created, otherwise a
 		// later Gather/GetLocalParameters/AddRemoteCandidate would create an
 		// agent that nothing closes.
@@ -564,11 +567,11 @@ func (g *ICEGatherer) close(shouldGracefullyClose bool) error {
 		return nil
 	}
 	if shouldGracefullyClose {
-		if err := g.agent.GracefulClose(); err != nil {
+		if err := agent.GracefulClose(); err != nil {
 			return err
 		}
 	} else {
-		if err := g.agent.Close(); err != nil {
+		if err := agent.Close(); err != nil {
 			return err
 		}
 	}
@@ -580,7 +583,7 @@ func (g *ICEGatherer) close(shouldGracefullyClose bool) error {
 		(*handler)()
 	}
 
-	g.agent = nil
+	g.agent.Store(nil)
 	g.setState(ICEGathererStateClosed)
 
 	return nil
@@ -662,10 +665,7 @@ func (g *ICEGatherer) setState(s ICEGathererState) {
 }
 
 func (g *ICEGatherer) getAgent() *ice.Agent {
-	g.lock.RLock()
-	defer g.lock.RUnlock()
-
-	return g.agent
+	return g.agent.Load()
 }
 
 func (g *ICEGatherer) collectStats(collector *statsReportCollector) {
