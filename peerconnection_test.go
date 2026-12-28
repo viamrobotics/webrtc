@@ -12,8 +12,8 @@ import (
 
 	"github.com/pion/sdp/v3"
 	"github.com/pion/transport/v5/test"
-	"github.com/pion/webrtc/v4/pkg/rtcerr"
 	"github.com/stretchr/testify/assert"
+	"github.com/viamrobotics/webrtc/v4/pkg/rtcerr"
 )
 
 // newPair creates two new peer connections (an offerer and an answerer)

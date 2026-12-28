@@ -15,10 +15,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pion/ice/v4"
-	"github.com/pion/webrtc/v4/pkg/media"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/viamrobotics/ice/v4"
+	"github.com/viamrobotics/webrtc/v4/pkg/media"
 )
 
 var errReceiveOfferTimeout = fmt.Errorf("timed out waiting to receive offer")

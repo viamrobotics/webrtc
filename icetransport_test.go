@@ -12,9 +12,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/pion/ice/v4"
 	"github.com/pion/transport/v5/test"
 	"github.com/stretchr/testify/assert"
+	"github.com/viamrobotics/ice/v4"
 )
 
 func TestICETransport_StartContextClosesOnCancel(t *testing.T) {

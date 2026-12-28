@@ -23,8 +23,8 @@ import (
 	"github.com/pion/dtls/v3/pkg/protocol/handshake"
 	"github.com/pion/srtp/v3"
 	"github.com/pion/transport/v5/test"
-	"github.com/pion/webrtc/v4/internal/mux"
 	"github.com/stretchr/testify/assert"
+	"github.com/viamrobotics/webrtc/v4/internal/mux"
 )
 
 // An invalid fingerprint MUST cause DTLSTransport to go to failed state.

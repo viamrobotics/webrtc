@@ -6,8 +6,8 @@ package webrtc
 import (
 	"net"
 
-	"github.com/pion/ice/v4"
 	"github.com/pion/logging"
+	"github.com/viamrobotics/ice/v4"
 )
 
 // NewICETCPMux creates a new instance of ice.TCPMuxDefault. It enables use of

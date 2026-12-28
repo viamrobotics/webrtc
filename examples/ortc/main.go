@@ -21,7 +21,7 @@ import (
 	"time"
 
 	"github.com/pion/randutil"
-	"github.com/pion/webrtc/v4"
+	"github.com/viamrobotics/webrtc/v4"
 )
 
 // nolint:cyclop

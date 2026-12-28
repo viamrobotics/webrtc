@@ -6,7 +6,7 @@ package webrtc
 import (
 	"fmt"
 
-	"github.com/pion/ice/v4"
+	"github.com/viamrobotics/ice/v4"
 )
 
 func supportedNetworkTypes() []NetworkType {

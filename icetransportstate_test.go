@@ -6,8 +6,8 @@ package webrtc
 import (
 	"testing"
 
-	"github.com/pion/ice/v4"
 	"github.com/stretchr/testify/assert"
+	"github.com/viamrobotics/ice/v4"
 )
 
 func TestICETransportState_String(t *testing.T) {

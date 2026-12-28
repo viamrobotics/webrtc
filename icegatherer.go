@@ -13,9 +13,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/pion/ice/v4"
 	"github.com/pion/logging"
 	"github.com/pion/stun/v4"
+	"github.com/viamrobotics/ice/v4"
 )
 
 // ICEGatherer gathers local host, server reflexive and relay

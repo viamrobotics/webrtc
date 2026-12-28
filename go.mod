@@ -1,11 +1,10 @@
-module github.com/pion/webrtc/v4
+module github.com/viamrobotics/webrtc/v4
 
 go 1.24.0
 
 require (
 	github.com/pion/datachannel v1.6.4
 	github.com/pion/dtls/v3 v3.1.16
-	github.com/pion/ice/v4 v4.4.11
 	github.com/pion/interceptor v0.1.53
 	github.com/pion/logging v0.2.4
 	github.com/pion/randutil v0.1.0
@@ -19,6 +18,7 @@ require (
 	github.com/pion/turn/v5 v5.1.5
 	github.com/sclevine/agouti v3.0.0+incompatible
 	github.com/stretchr/testify v1.12.1
+	github.com/viamrobotics/ice/v4 v4.0.0-20261228143539-6cc32a7ff621
 	golang.org/x/net v0.50.0
 )
 

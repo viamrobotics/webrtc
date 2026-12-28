@@ -18,9 +18,9 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/pion/webrtc/v4"
-	"github.com/pion/webrtc/v4/pkg/media"
-	"github.com/pion/webrtc/v4/pkg/media/ivfreader"
+	"github.com/viamrobotics/webrtc/v4"
+	"github.com/viamrobotics/webrtc/v4/pkg/media"
+	"github.com/viamrobotics/webrtc/v4/pkg/media/ivfreader"
 )
 
 // nolint: gochecknoglobals
