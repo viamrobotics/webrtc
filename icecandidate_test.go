@@ -133,7 +133,11 @@ func TestICECandidate_Convert(t *testing.T) {
 		actualICE, err := testCase.native.ToICE()
 		assert.NoError(t, err)
 
-		assert.Equal(t, expectedICE, actualICE, "testCase: %d ice not equal %v", i, actualICE)
+		// The creation times differ, so the structs can't be compared directly.
+		assert.IsType(t, expectedICE, actualICE, "testCase: %d", i)
+		assert.Equal(t, expectedICE.ID(), actualICE.ID(), "testCase: %d", i)
+		assert.Equal(t, expectedICE.NetworkType(), actualICE.NetworkType(), "testCase: %d", i)
+		assert.Equal(t, expectedICE.Marshal(), actualICE.Marshal(), "testCase: %d", i)
 	}
 }
 
