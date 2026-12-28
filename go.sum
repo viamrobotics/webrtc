@@ -67,8 +67,8 @@ github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+
 github.com/stretchr/testify v1.5.1/go.mod h1:5W2xD1RspED5o8YsWQXVCued0rvSQ+mT+I5cxcmMvtA=
 github.com/stretchr/testify v1.12.1 h1:EuwCh5fleGS7H32xRwO3wRGT7DxrDhLAT6FF8MpWDWE=
 github.com/stretchr/testify v1.12.1/go.mod h1:MDEgiDPPsNp5cuIrHPPCyornHKgEVbtFUmoNlxoYthg=
-github.com/viamrobotics/ice/v4 v4.0.0-20261228143539-6cc32a7ff621 h1:WG52ut02MKQkpohTrcxktgLiVumbKQIIqrUDurJKxRM=
-github.com/viamrobotics/ice/v4 v4.0.0-20261228143539-6cc32a7ff621/go.mod h1:wnpQVwKjbZF7xiXbBzGMZv2PVAu3Lo96OgmPl0iS2nA=
+github.com/viamrobotics/ice/v4 v4.0.0-20261228171304-cf77c5c8e3db h1:E1kCheKhelWWlwrVQSpQJaSvUrpxlQomORyZOk7cyHI=
+github.com/viamrobotics/ice/v4 v4.0.0-20261228171304-cf77c5c8e3db/go.mod h1:wONhIMH/8dVeVzlG5scc/ae/x6LqsDVQDJbo8+Jgl/o=
 github.com/wlynxg/anet v0.0.5 h1:J3VJGi1gvo0JwZ/P1/Yc/8p63SoW98B5dHkYDmpgvvU=
 github.com/wlynxg/anet v0.0.5/go.mod h1:eay5PRQr7fIVAMbTbchTnO9gG65Hg/uYGdc7mguHxoA=
 github.com/yuin/goldmark v1.2.1/go.mod h1:3hX8gzYuyVAZsxl0MRgGTJEmQBFcNTphYh9decYSb74=

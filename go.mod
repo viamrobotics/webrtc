@@ -18,7 +18,7 @@ require (
 	github.com/pion/turn/v5 v5.1.5
 	github.com/sclevine/agouti v3.0.0+incompatible
 	github.com/stretchr/testify v1.12.1
-	github.com/viamrobotics/ice/v4 v4.0.0-20261228143539-6cc32a7ff621
+	github.com/viamrobotics/ice/v4 v4.0.0-20261228171304-cf77c5c8e3db
 	golang.org/x/net v0.50.0
 )
 
