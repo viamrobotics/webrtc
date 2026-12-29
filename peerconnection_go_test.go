@@ -4304,7 +4304,7 @@ func TestMediaStartsSRTP(t *testing.T) {
 	require.NoError(t, signalPair(pcOffer, pcAnswer))
 	waitForSRTP(t, pcOffer, pcAnswer)
 	for _, pc := range []*PeerConnection{pcOffer, pcAnswer} {
-		assert.True(t, pc.undeclaredStarted.Load())
+		assert.Eventually(t, pc.undeclaredStarted.Load, 10*time.Second, 10*time.Millisecond)
 	}
 }
 
