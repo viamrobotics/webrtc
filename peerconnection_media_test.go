@@ -28,11 +28,11 @@ import (
 	"github.com/pion/sdp/v3"
 	"github.com/pion/transport/v5/test"
 	"github.com/pion/transport/v5/vnet"
-	"github.com/pion/webrtc/v4/internal/fmtp"
-	"github.com/pion/webrtc/v4/internal/util"
-	"github.com/pion/webrtc/v4/pkg/media"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/viamrobotics/webrtc/v4/internal/fmtp"
+	"github.com/viamrobotics/webrtc/v4/internal/util"
+	"github.com/viamrobotics/webrtc/v4/pkg/media"
 )
 
 var (

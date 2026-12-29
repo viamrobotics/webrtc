@@ -29,10 +29,10 @@ import (
 	"github.com/pion/datachannel"
 	"github.com/pion/dtls/v3"
 	"github.com/pion/dtls/v3/pkg/crypto/selfsign"
-	"github.com/pion/ice/v4"
 	"github.com/pion/logging"
 	"github.com/pion/sctp"
 	"github.com/pion/sdp/v3"
+	"github.com/viamrobotics/ice/v4"
 )
 
 const (

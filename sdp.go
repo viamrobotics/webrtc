@@ -16,10 +16,10 @@ import (
 	"strings"
 	"sync/atomic"
 
-	"github.com/pion/ice/v4"
 	"github.com/pion/logging"
 	"github.com/pion/sdp/v3"
-	"github.com/pion/webrtc/v4/internal/fmtp"
+	"github.com/viamrobotics/ice/v4"
+	"github.com/viamrobotics/webrtc/v4/internal/fmtp"
 )
 
 // trackDetails represents any media source that can be represented in a SDP

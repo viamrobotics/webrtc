@@ -16,9 +16,9 @@ import (
 	"github.com/pion/interceptor"
 	"github.com/pion/rtp"
 	"github.com/pion/transport/v5/test"
-	"github.com/pion/webrtc/v4/pkg/media"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/viamrobotics/webrtc/v4/pkg/media"
 )
 
 // If a remote doesn't support a Codec used by a `TrackLocalStatic`

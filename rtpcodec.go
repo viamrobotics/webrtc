@@ -8,7 +8,7 @@ import (
 	"strconv"
 	"strings"
 
-	"github.com/pion/webrtc/v4/internal/fmtp"
+	"github.com/viamrobotics/webrtc/v4/internal/fmtp"
 )
 
 // RTPCodecType determines the type of a codec.

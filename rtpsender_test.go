@@ -15,8 +15,8 @@ import (
 
 	"github.com/pion/interceptor"
 	"github.com/pion/transport/v5/test"
-	"github.com/pion/webrtc/v4/pkg/media"
 	"github.com/stretchr/testify/assert"
+	"github.com/viamrobotics/webrtc/v4/pkg/media"
 )
 
 func Test_RTPSender_ReplaceTrack(t *testing.T) { //nolint:cyclop

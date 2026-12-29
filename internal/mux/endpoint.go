@@ -9,8 +9,8 @@ import (
 	"net"
 	"time"
 
-	"github.com/pion/ice/v4"
 	"github.com/pion/transport/v5/packetio"
+	"github.com/viamrobotics/ice/v4"
 )
 
 // Endpoint implements net.Conn. It is used to read muxed packets.

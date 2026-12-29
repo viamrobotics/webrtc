@@ -19,11 +19,11 @@ import (
 
 	"github.com/pion/rtp"
 	"github.com/pion/transport/v5/test"
-	"github.com/pion/webrtc/v4/internal/util"
-	"github.com/pion/webrtc/v4/pkg/media"
-	"github.com/pion/webrtc/v4/pkg/rtcerr"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"github.com/viamrobotics/webrtc/v4/internal/util"
+	"github.com/viamrobotics/webrtc/v4/pkg/media"
+	"github.com/viamrobotics/webrtc/v4/pkg/rtcerr"
 )
 
 func sendVideoUntilDone(t *testing.T, done <-chan struct{}, tracks []*TrackLocalStaticSample) {

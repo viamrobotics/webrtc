@@ -15,7 +15,7 @@ import (
 	"net/http"
 	"time"
 
-	"github.com/pion/webrtc/v4"
+	"github.com/viamrobotics/webrtc/v4"
 )
 
 var api *webrtc.API //nolint
