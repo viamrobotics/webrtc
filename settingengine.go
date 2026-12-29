@@ -107,6 +107,7 @@ type SettingEngine struct {
 	iceUDPMux                                 ice.UDPMux
 	iceProxyDialer                            proxy.Dialer
 	iceDisableActiveTCP                       bool
+	iceUseTCPAllocations                      bool
 	iceUseCandidateCheckPriority              bool
 	iceBindingRequestHandler                  func(m *stun.Message, local, remote ice.Candidate, pair *ice.CandidatePair) bool //nolint:lll
 	disableMediaEngineCopy                    bool
@@ -521,6 +522,16 @@ func (e *SettingEngine) SetICEUseCandidateCheckPriority(enabled bool) {
 // DisableActiveTCP disables using active TCP for ICE. Active TCP is enabled by default.
 func (e *SettingEngine) DisableActiveTCP(isDisabled bool) {
 	e.iceDisableActiveTCP = isDisabled
+}
+
+// SetUseTCPAllocationsForLocalRelayCandidates makes TURN servers reached with
+// turn:...?transport=tcp relay TCP instead of UDP, for peers that can't use UDP. It is off by
+// default, and has no effect on turns: URLs or when an ICE proxy dialer is set.
+//
+// The peer connects to the relay, so it needs TCP in its own SetNetworkTypes, which only has UDP by
+// default. It also can't connect if its ICETransportPolicy excludes host candidates.
+func (e *SettingEngine) SetUseTCPAllocationsForLocalRelayCandidates(use bool) {
+	e.iceUseTCPAllocations = use
 }
 
 // DisableMediaEngineCopy stops the MediaEngine from being copied. This allows a user to modify

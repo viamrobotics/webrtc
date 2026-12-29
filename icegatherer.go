@@ -344,7 +344,7 @@ func (g *ICEGatherer) timeoutOptions() []ice.AgentOption {
 }
 
 func (g *ICEGatherer) miscOptions() []ice.AgentOption {
-	opts := make([]ice.AgentOption, 0, 5)
+	opts := make([]ice.AgentOption, 0, 6)
 
 	if g.api.settingEngine.candidates.MulticastDNSHostName != "" {
 		opts = append(opts, ice.WithMulticastDNSHostName(g.api.settingEngine.candidates.MulticastDNSHostName))
@@ -356,6 +356,10 @@ func (g *ICEGatherer) miscOptions() []ice.AgentOption {
 
 	if g.api.settingEngine.iceDisableActiveTCP {
 		opts = append(opts, ice.WithDisableActiveTCP())
+	}
+
+	if g.api.settingEngine.iceUseTCPAllocations {
+		opts = append(opts, ice.WithTCPAllocationsForLocalRelayCandidates())
 	}
 
 	if g.api.settingEngine.iceMaxBindingRequests != nil {
